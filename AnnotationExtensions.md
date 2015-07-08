@@ -1,4 +1,4 @@
-== Implementing "Annotation extensions" in the curation tool
+## Implementing "Annotation extensions" in the curation tool
 
 
 1. GO terms which can support an evidence extension will be documented in a config file:
