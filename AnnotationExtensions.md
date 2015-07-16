@@ -8,7 +8,7 @@ Note this is a limited version for the first implemetation with the most commonl
 we will add others once this is working O.K.
 
 
-| term_ID    | term_name                     | Allowed_extension                     | domain                      | text to plug in for tool |
+| term_ID    | term_name                     | Allowed_extension                     | range                     | text to plug in for tool |
 |------------|-------------------------------|---------------------------------------|-----------------------------|--------------------------|
 | GO:0004672 | protein kinase activity       | has_substrate (use substrate on page) | protein coding gene product | kinase substrate(s)      |
 | GO:0004672 | protein kinase activity       | happens_during (use during on page)   | GO_process                  | kinase substrate(s)      |
