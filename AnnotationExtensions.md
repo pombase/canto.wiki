@@ -104,3 +104,6 @@ transfer the extension, please tick the corresponding box below:
 ```
 
 #### Add a consistency check for out of date relations
+
+### Mockup from Val
+[[images/canto_extension_mockup1.png]]
