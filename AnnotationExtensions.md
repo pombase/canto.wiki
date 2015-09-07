@@ -8,13 +8,13 @@ Note this is a limited version for the first implemetation with the most commonl
 we will add others once this is working O.K.
 
 
-| term_ID    | term_name                     | subset_relation | allowed_extension                     | range                       | text to plug in for tool |
-|------------|-------------------------------|-----------------|---------------------------------------|-----------------------------|--------------------------|
-| GO:0004672 | protein kinase activity       | is_a            | has_substrate (use substrate on page) | protein coding gene product | kinase substrate(s)      |
-| GO:0004672 | protein kinase activity       | is_a            | happens_during (use during on page)   | GO_process                  | kinase substrate(s)      |
-| GO:0034613 | cellular protein localization | is_a            | localizes                             | protein coding gene product | localized protein(s)     |
-| GO:0034613 | cellular protein localization | is_a            | directly_localizes                    | protein coding gene product | localized protein(s)     |
-| GO:0034613 | cellular protein localization | is_a            | indirectly_localizes                  | protein coding gene product | localized protein(s)     |
+| domain term ID    | subset_relation | allowed_extension                     | range term ID       | text to plug in for tool |
+|------------|-----------------|---------------------------------------|-----------------------------|--------------------------|
+| GO:0004672 | is_a            | has_substrate (use substrate on page) | protein coding gene product | kinase substrate(s)      |
+| GO:0004672 | is_a            | happens_during (use during on page)   | GO_process                  | kinase substrate(s)      |
+| GO:0034613 | is_a            | localizes                             | protein coding gene product | localized protein(s)     |
+| GO:0034613 | is_a            | directly_localizes                    | protein coding gene product | localized protein(s)     |
+| GO:0034613 | is_a            | indirectly_localizes                  | protein coding gene product | localized protein(s)     |
 
 Many FYPO terms allow 'assayed_using' extensions. Do we need to list them all here?
 
