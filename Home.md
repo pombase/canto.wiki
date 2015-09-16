@@ -1,4 +1,7 @@
 ## Canto - the PomBase community curation tool
 
-- [Annotation Extensions](AnnotationExtensions)
+
+- [Configuring Annotation Extensions](AnnotationExtensionConfig)
+
+- [Annotation extension notes](AnnotationExtensions)
 
