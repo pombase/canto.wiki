@@ -43,13 +43,13 @@ ranges.
 This script then uses the output of "owtools --save-closure-for-chado" to find the
 child terms of all terms from the configuration.
 A cvtermprop named "canto_subset" is added to each domain or range term 
-and to all descendant terms.  This allows us look at any term used in
-an annotation and find the sub-ontologies (sub-sets) that it's a member of.
+and to all descendant terms.
 
 ### Usage in Canto
 
-The Canto web app loads these configuration on start up.  
-
+The Canto web app loads these configuration on start up.  When a term is used in
+an annotation, its "canto_subset" properties are read.  Those property values refer
+to domain or range term ID in the config.
 
 ### Further information
 
