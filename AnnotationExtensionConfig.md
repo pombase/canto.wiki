@@ -31,6 +31,26 @@ The range of an extension can be a ontology term (and its descendants) like "GO:
       - file_one.tsv
       - file_two.tsv
 
+### Loading the configuration
+
+The extension configuration is loaded with this command from the Canto directory:
+
+     ./script/canto_extension_process.pl <file.obo> <file.obo> ...
+
+The files from extension_conf_files are read to find all term IDs mentioned as domains or
+ranges.
+
+This script then uses the output of "owtools --save-closure-for-chado" to find the
+child terms of all terms from the configuration.
+A cvtermprop named "canto_subset" is added to each domain or range term 
+and to all descendant terms.  This allows us look at any term used in
+an annotation and find the sub-ontologies (sub-sets) that it's a member of.
+
+### Usage in Canto
+
+The Canto web app loads these configuration on start up.  
+
+
 ### Further information
 
 - http://geneontology.org/page/annotation-extension
