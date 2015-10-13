@@ -49,7 +49,8 @@ and to all descendant terms.
 
 The Canto web app loads these configuration on start up.  When a term is used in
 an annotation, its "canto_subset" properties are read.  Those property values refer
-to domain or range term ID in the config.
+to domain or range term IDs in the config.  If a domain ID matches the GUI code
+shows that relation and constrains the range.
 
 ### Further information
 
