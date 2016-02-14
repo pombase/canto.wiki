@@ -41,7 +41,9 @@ If there are multiple ontology terms configured for the range, the term name box
 The extension configuration is loaded by adding the `--process-extension-config` flag to the `canto_load.pl`
 command:
 
-     ./script/canto_load.pl <file.obo> <file.obo> ...
+     ./script/canto_load.pl --process-extension-config --ontology <file.obo> --ontology <file.obo> ...
+
+See http://curation.pombase.org/docs/canto_admin/setup
 
 The files from extension_conf_files are read to find all term IDs mentioned as domains or
 ranges.
