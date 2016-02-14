@@ -9,7 +9,8 @@ Each row of the files configures a separate extension.  The files are tab-delimi
 - allowed extension - The extension relation name
 - range - See below
 - text for display - The text to show in the user interface for this relation
-- cardinality - Possible values: "0","1" or "*"
+- cardinality - Possible values: "0","1", "2" or "*"
+- role - Possible values "user" and "admin".  User extensions are shown to all, admin extensions just to admins.
 
 #### Domain term ID
 
@@ -17,11 +18,15 @@ After an annotation is made the configurations are searched using the annotated 
 
 #### Annotation extension ranges
 
-The range of an extension can be a ontology term (and its descendants) like "GO:0005575", or a specifier giving the type of feature that is allowed:
+The range column must contain a combination of these, separated by pipes ("|"):
 
-- "GeneID"
-- "ProteinID"
-- "TranscriptID"
+- An ontology term (and its descendants) like "GO:0005575" or several terms - A specifier giving the type of feature that is allowed.  Currently these all just mean that the range will be a gene from the session:
+    - "GeneID"
+    - "ProteinID"
+    - "TranscriptID"
+- The string "Text" which will allow free text for this extension range
+
+If there are multiple ontology terms configured for the range, the term name box with complete on those terms and any of their descendants.
 
 ### Setting configuration file names
 
@@ -33,15 +38,17 @@ The range of an extension can be a ontology term (and its descendants) like "GO:
 
 ### Loading the configuration
 
-The extension configuration is loaded with this command from the Canto directory:
+The extension configuration is loaded by adding the `--process-extension-config` flag to the `canto_load.pl`
+command:
 
-     ./script/canto_extension_process.pl <file.obo> <file.obo> ...
+     ./script/canto_load.pl <file.obo> <file.obo> ...
 
 The files from extension_conf_files are read to find all term IDs mentioned as domains or
 ranges.
 
 This script then uses the output of "owtools --save-closure-for-chado" to find the
-child terms of all terms from the configuration.
+child terms of all terms from the configuration.  `owtools` must be in the path.
+
 A cvtermprop named "canto_subset" is added to each domain or range term 
 and to all descendant terms.
 
