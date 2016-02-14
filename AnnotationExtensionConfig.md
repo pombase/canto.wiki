@@ -47,7 +47,7 @@ The files from extension_conf_files are read to find all term IDs mentioned as d
 ranges.
 
 This script then uses the output of "owtools --save-closure-for-chado" to find the
-child terms of all terms from the configuration.  `owtools` must be in the path.
+child terms of all terms from the configuration.  [`owtools`](https://github.com/owlcollab/owltools) must be in the path.
 
 A cvtermprop named "canto_subset" is added to each domain or range term 
 and to all descendant terms.
@@ -63,3 +63,4 @@ shows that relation and constrains the range.
 
 - http://geneontology.org/page/annotation-extension
 - http://wiki.geneontology.org/index.php/Annotation_Extension
+- https://github.com/owlcollab/owltools
