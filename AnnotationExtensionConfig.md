@@ -14,7 +14,17 @@ Each row of the files configures a separate extension.  The files are tab-delimi
 
 #### Domain term ID
 
-After an annotation is made the configurations are searched using the annotated term ID.  Any configuration where the annotated ID is the domain term ID or a descendant is shown to the user.
+After an annotation is made the configurations are searched using the annotated term ID.  Any configuration where the annotated ID is the domain term ID or a descendant is shown to the user.  Normally this column contains just a term ID like: "GO:0031399"
+
+If needed, subsets of terms can be excluded from the domain with syntax like:
+
+    "GO:0031399-is_a(GO:0043666)&is_a(GO:0045859)"
+
+Which means:
+
+    This config line applies to terms where TERM is_a GO:0031399 and:
+          TERM is not a GO:0043666
+      AND TERM is not a GO:0045859
 
 #### Annotation extension ranges
 
