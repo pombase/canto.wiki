@@ -28,4 +28,7 @@ cpanm Lucene
 cd /tmp/canto
 
 perl Makefile.PL
+
+make installdeps
+
 ```
