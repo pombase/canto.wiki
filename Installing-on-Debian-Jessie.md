@@ -23,6 +23,8 @@ git clone https://github.com/pombase/canto.git /tmp/canto
 
 (cd /usr/include/CLucene/store; patch -p 5 < /tmp/canto/etc/clucene_compilation_fix.patch)
 
+cpanm Lucene
+
 cd /tmp/canto
 
 perl Makefile.PL
