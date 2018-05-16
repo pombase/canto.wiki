@@ -1,5 +1,7 @@
 These commands will install all Canto dependencies on Debian Jessie (v8.10)
 
+See also: [[Installing on Debian Stretch v9.4|Installing-on-Debian-Stretch---v9.4]]
+
 ```sh
 apt-get update
 
