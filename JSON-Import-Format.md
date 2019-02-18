@@ -8,11 +8,13 @@
     "alleles": {
       "FBal0119310": {
         "gene": "FBgn0004107",
+        "allele_type": "...",
         "allele_name": "...",
         "allele_description": "..."
       },
       "FBal0119685": {
         "gene": "FBgn0016131",
+        "allele_type": "...",
         "allele_name": "...",
         "allele_description": "..."
       }
