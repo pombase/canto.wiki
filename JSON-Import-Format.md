@@ -1,3 +1,5 @@
+See here for discussion: https://github.com/pombase/canto/issues/1779
+
 ```json
 {
   "PMID:2120045": {
