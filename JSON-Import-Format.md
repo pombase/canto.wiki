@@ -24,11 +24,10 @@
         "comment": "...",
         "alleles": [
           {
-            "allele": "FBgn0004107"
+            "uniquename": "FBgn0004107"
           },
           {
-            "allele": "FBgn0016131",
-            "expression": "overexpressed"
+            "uniquename": "FBgn0016131"
           }
         ]
       }
