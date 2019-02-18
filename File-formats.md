@@ -1,2 +1,2 @@
  - [Strain data file](StrainDataFile)
- - [JSON import file](JSONImportFormat)
+ - [JSON import file](JSON-Import-Format)
