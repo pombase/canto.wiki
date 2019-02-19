@@ -4,34 +4,32 @@ See here for discussion: https://github.com/pombase/canto/issues/1779
 {
   "PMID:2120045": {
     "genes": [
-      "FBgn0004107",
-      "FBgn0016131"
+      "FBgn0004107", "FBgn0016131"
     ],
     "alleles": {
       "FBal0119310": {
         "gene": "FBgn0004107",
-        "allele_type": "...",
-        "allele_name": "...",
-        "allele_description": "..."
+        "allele_type": "other",
+        "allele_name": "Dmel\\Cdk2_UAS.Tag:MYC",
+        "allele_description": null
       },
-      "FBal0119685": {
+      "FBal0064432": {
         "gene": "FBgn0016131",
-        "allele_type": "...",
-        "allele_name": "...",
-        "allele_description": "..."
+        "allele_type": "other",
+        "allele_name": "Dmel\\Cdk4_k06503",
+        "allele_description": null
       }
     },
     "genotypes": {
       "FB<something>": {
         "genotype_name": "...",
         "background": "...",
-        "comment": "...",
         "alleles": [
           {
-            "uniquename": "FBgn0004107"
+            "allele_uniquename": "FBal0119310"
           },
           {
-            "uniquename": "FBgn0016131"
+            "allele_uniquename": "FBal0064432"
           }
         ]
       }
