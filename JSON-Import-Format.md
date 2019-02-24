@@ -25,6 +25,7 @@ See here for discussion: https://github.com/pombase/canto/issues/1779
         "taxon_id": 7227,
         "genotype_name": "...",
         "background": "...",
+        "comment": "...",
         "alleles": [
           {
             "allele_uniquename": "FBal0119310"
