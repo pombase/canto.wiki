@@ -18,6 +18,10 @@ See here for discussion: https://github.com/pombase/canto/issues/1779
         "allele_type": "other",
         "allele_name": "Dmel\\Cdk4_k06503",
         "allele_description": null
+      },
+      "FBab0036462": {
+        "allele_type": "aberration",
+        "allele_name": "Df(3R)ED5223"
       }
     },
     "genotypes": {
