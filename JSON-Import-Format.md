@@ -71,6 +71,22 @@ Possible new format including diploids:
       }
     },
     "genotypes": {
+      "FB<something_else>": {
+        "taxon_id": 7227,
+        "genotype_name": "...",
+        "background": "...",
+        "comment": "...",
+        "diploids": {
+          "FBsome_diploid_name": [
+            {
+              "uniquename": "FBal0119310"
+            },
+            {
+              "uniquename": "FBal0064432"
+            }
+          ]
+        }
+      },
       "FB<something>": {
         "taxon_id": 7227,
         "genotype_name": "...",
@@ -84,26 +100,6 @@ Possible new format including diploids:
             "uniquename": "FBal0064432"
           }
         ]
-      },
-      "FB<something_else>": {
-        "taxon_id": 7227,
-        "genotype_name": "...",
-        "background": "...",
-        "comment": "...",
-        "alleles": [
-          {
-            "uniquename": "FBal0119310"
-          },
-          {
-            "uniquename": "FBal0064432"
-          }
-        ],
-        "diploids": {
-          "some_diploid_name": [
-            "FBal0119310",
-            "FBal0064432"
-          ]
-        }
       }
     }
   }
