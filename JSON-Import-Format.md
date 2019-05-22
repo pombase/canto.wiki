@@ -9,19 +9,19 @@ See here for discussion: https://github.com/pombase/canto/issues/1779
     "alleles": {
       "FBal0119310": {
         "gene": "FBgn0004107",
-        "allele_type": "other",
-        "allele_name": "Dmel\\Cdk2_UAS.Tag:MYC",
-        "allele_description": null
+        "type": "other",
+        "name": "Dmel\\Cdk2_UAS.Tag:MYC",
+        "description": null
       },
       "FBal0064432": {
         "gene": "FBgn0016131",
-        "allele_type": "other",
-        "allele_name": "Dmel\\Cdk4_k06503",
-        "allele_description": null
+        "type": "other",
+        "name": "Dmel\\Cdk4_k06503",
+        "description": null
       },
       "FBab0036462": {
-        "allele_type": "aberration",
-        "allele_name": "Df(3R)ED5223"
+        "type": "aberration",
+        "name": "Df(3R)ED5223"
       }
     },
     "genotypes": {
@@ -32,10 +32,10 @@ See here for discussion: https://github.com/pombase/canto/issues/1779
         "comment": "...",
         "alleles": [
           {
-            "allele_uniquename": "FBal0119310"
+            "uniquename": "FBal0119310"
           },
           {
-            "allele_uniquename": "FBal0064432"
+            "uniquename": "FBal0064432"
           }
         ]
       }
