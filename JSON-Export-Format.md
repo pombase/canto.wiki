@@ -107,3 +107,8 @@
   }
 }
 ```
+
+
+# `<session_key>`
+The Canto session key is a unique 16 character hexadecimal ID for the
+session.
