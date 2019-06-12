@@ -2,7 +2,7 @@
 {
   "curation_sessions" : {
     "<session_key>": {  see note below
-,
+
       "genes" : {
         "<organism_name_and_gene_uniquename>" : {
           "organism" : "Drosophila melanogaster",
