@@ -2,33 +2,33 @@
   <code>
 {
   "curation_sessions" : {
-    "<session_key>": {  <a href="#session_key">see note below</a>
+    "&lt;session_key>": {  <a href="#session_key">see note below</a>
 
-      "genes" : {
-        "<organism_name_and_gene_uniquename>" : { <a href="#organism_name_and_gene_uniquename">see note below</a>
+      "genes" : {  <a href="#genes_section">see note below</a>
+        "&lt;organism_name_and_gene_uniquename>" : { <a href="#organism_name_and_gene_uniquename">see note below</a>
           "organism" : "Drosophila melanogaster",
           "uniquename" : "FBgn0040505"
         },
-        "<another_organism_name_and_gene_uniquename" : {
+        "&lt;another_organism_name_and_gene_uniquename" : {
           ...
         }
       },
 
       "alleles" : {   <a href="#allele_section">see note below</a>
-        "<unique_allele_id>": {    <a href="#unique_allele_id">see note below</a>
-          "allele_type" : "<alle_type>",
-          "gene" : "<organism_name_and_gene_uniquename>",  <a href="#organism_name_and_gene_uniquename">see note below</a>
-          "name" : "<gene_name>",
-          "primary_identifier" : "<unique_allele_id>>",
+        "&lt;unique_allele_id>": {    <a href="#unique_allele_id">see note below</a>
+          "allele_type" : "&lt;allele_type>",
+          "gene" : "&lt;organism_name_and_gene_uniquename>",  <a href="#organism_name_and_gene_uniquename">see note below</a>
+          "name" : "&lt;gene_name>",
+          "primary_identifier" : "&lt;unique_allele_id>",
           "synonyms" : []
         },
-        "<another_unique_allele_id>" : {
+        "&lt;another_unique_allele_id>" : {
           ...
         }
       },
 
       "genotypes" : {
-        "<unique_genotype_id>": {   <a href="#unique_genotype_id">see note below</a>
+        "&lt;unique_genotype_id>": {   <a href="#unique_genotype_id">see note below</a>
           "loci": [   <a href="#loci">see note below</a>
             [
               {
@@ -41,11 +41,11 @@
           ],
           "organism_taxonid" : 7227
         },
-        "<another_unique_genotype_id>": {
+        "&lt;another_unique_genotype_id>": {
           ...
         }
       },
-      "annotations" : [
+      "annotations" : [   <a href="#annotations_section">see note below</a>
         {
           "conditions" : [],
           "creation_date" : "2019-06-11",
@@ -56,11 +56,11 @@
           },
           "evidence_code" : "",
           "extension" : [],
-          "genotype" : "<unique_genotype_id>",
-          "publication" : "<some_pubmed_id>",
+          "genotype" : "&lt;unique_genotype_id>",
+          "publication" : "&lt;some_pubmed_id>",
           "status" : "new",
           "submitter_comment" : null,
-          "term" : "<some_",
+          "term" : "&lt;some_term_id&gt;",
           "type" : "phenotype",
           "with_gene_id" : null
         },
@@ -98,10 +98,10 @@
         }
       },
       "publications": {   <a href="#publications">see note below</a>
-        "<some_pubmed_id>" : {}
+        "&lt;some_pubmed_id>" : {}
       }
     },
-    "<some_other_session_key>": {
+    "&lt;some_other_session_key>": {
       ...
     },
     ...
@@ -117,17 +117,55 @@ session.
 
 ## `<organism_name_and_gene_uniquename>`
 These keys are used in the `allele` section to refer to genes in the
-`genes` section.  The current format of organism + gene_uniquename may
+[`genes` section](#genes_section).  The current format of organism + gene_uniquename may
 change in future.
+
+## `genes` section
+The genes have two fields:
+
+ - organism: the genus + species (+ optional strain)
+ - uniquename: the gene primary ID
 
 ## `<unique_allele_id>`
 Used to uniquely refer to alleles in the [`alleles` section](#alleles) from the
 `genotypes` section.  If the allele has been loaded from an external JSON
 file (see [JSON import file](JSON-Import-Format)) then this ID will
-the imported ID.  Allele that are added in a Canto sesssion get
+the imported ID.  Allele that are added in a Canto session get
 assigned a unique ID for use in when exporting.
 
-## Alleles section
+## `alleles` section
 Each allele will have an `allele_type` and a `primary_identifier`.
 Example allele types are "deletion" and "wild_type".  The
 `primary_identifier` will match the key of this allele (see [`unique_allele_id`](#unique_allele_id).
+
+## `<unique_genotype_id>`
+A unique ID created for a genotype by Canto.  These IDs are used in
+the [annotations section](#annotations_section) to refer to genotypes.
+
+## `genotypes` section
+ - organism_taxonid: the NCBI taxon ID of organism this genotype comes from
+ - loci: a list of loci
+
+Each locus is a list of [allele IDs](#unique_allele_id) with optional expression eg.
+
+```
+  [
+     {
+        "id" : "FBal0157358"
+     },
+     {
+        "id" : "FBal0157359"
+     }
+  ]
+```
+
+or:
+
+```
+  [
+     {
+        "expression" : "Overexpression",
+        "id" : "SPBC28E12.06c:00e0a3ede15887bf-2"
+     }
+  ]
+```
