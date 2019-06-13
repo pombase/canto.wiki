@@ -187,7 +187,7 @@ A diploid locus will look like:
   ]
 ```
 
-And the multi-locus genotype will have multiple loci.  eg.
+And for a multi-locus genotype the `loci` list will have 2 or more parts.  eg.
 ```
   "4e77f8cbed7cd6c6-genotype-26" : {
      "loci" : [
