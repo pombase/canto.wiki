@@ -130,8 +130,8 @@ change in future.
 ## `genes` section
 The genes have two fields:
 
- - organism: the genus + species (+ optional strain)
- - uniquename: the gene primary ID
+ - `organism`: the genus + species (+ optional strain)
+ - `uniquename`: the gene primary ID
 
 ## `<unique_allele_id>`
 Used to uniquely refer to alleles in the [`alleles` section](#alleles) from the
@@ -150,9 +150,9 @@ A unique ID created for a genotype by Canto.  These IDs are used in
 the [annotations section](#annotations_section) to refer to genotypes.
 
 ## `genotypes` section
- - organism_taxonid: the NCBI taxon ID of organism this genotype comes from
- - loci: a list of loci
- - comment: a genotype specific comment
+ - `organism_taxonid`: the NCBI taxon ID of organism this genotype comes from
+ - `loci`: a list of loci
+ - `comment`: a genotype specific comment
 
 Each locus is a list of [allele IDs](#unique_allele_id) with optional expression eg.
 
@@ -242,38 +242,38 @@ Haploid and diploid loci can be mixed.  eg.
 ## `annotations` section
 A list of annotations with these fields:
 
- - conditions: an optional list of IDs from an experimental condition ontology
+ - `conditions`: an optional list of IDs from an experimental condition ontology
    (eg. [PECO](https://github.com/pombase/fypo/blob/master/peco.obo)
- - creation_date: when the annotation was made
- - curator:
-   - community_curated: true if the curator is a non-admin user
-   - name
-   - email
- - evidence_code: eg. "Inferred from Physical Interaction" or "Microscopy"
- - extension: the extension for this annotation, if any.  See
+ - `creation_date`: when the annotation was made
+ - `curator`:
+   - `community_curated`: true if the curator is a non-admin user
+   - `name`
+   - `email`
+ - `evidence_code`: eg. "Inferred from Physical Interaction" or "Microscopy"
+ - `extension`: the extension for this annotation, if any.  See
    [Annotation extensions](#annotation_extensions) below.
- - gene: the [unique gene ID](#organism_name_and_gene_uniquename) of
+ - `gene`: the [unique gene ID](#organism_name_and_gene_uniquename) of
    the gene that was annotated
- - genotype: the [unique genotype ID](#unique_genotype_id) of the
+ - `genotype`: the [unique genotype ID](#unique_genotype_id) of the
    genotype that was annotated
- - interacting_genes: for interaction annotations, a list of the IDs
+ - `interacting_genes`: for interaction annotations, a list of the IDs
    of the interacting genes
- - publication: the publication/PubMed ID
- - status: currently always "new"
- - submitter_comment: a note from the curator for this annotation (if any)
- - term: the ID for the term that the gene or genotype was annotated with
- - type: the annotation type (eg. "phenotype" or "molecular_function")
- - with_gene_id: for GO IPI/IGI annotations this is the value for GAF column 8
+ - `publication`: the publication/PubMed ID
+ - `status`: currently always "new"
+ - `submitter_comment`: a note from the curator for this annotation (if any)
+ - `term`: the ID for the term that the gene or genotype was annotated with
+ - `type`: the annotation type (eg. "phenotype" or "molecular_function")
+ - `with_gene_id`: for GO IPI/IGI annotations this is the value for GAF column 8
 
 Not all of these fields have a value for all annotation types.  These
 field will always be present:
 
- - creation_date
- - curator
- - gene or genotype (but not both)
- - publication
- - term (for ontology annotations) or interacting_genes (for interactions)
- - type
+ - `creation_date`
+ - `curator`
+ - `gene` or `genotype` (but not both)
+ - `publication`
+ - `term` (for ontology annotations) or `interacting_genes` (for interactions)
+ - `type`
 
 ## Annotation extension
 The `extensions` field of an annotation is a list.  Each part of the
@@ -319,32 +319,32 @@ Example for a phenotype annotation:
 
 ## `metadata`
 
- - accepted_timestamp: when the session was accepted but the curator
- - annotation_status: the current annotation status, will always be
+ - `accepted_timestamp`: when the session was accepted but the curator
+ - `annotation_status`: the current annotation status, will always be
    "APPROVAL" if the `--dump-approved` was passed to the export script
- - annotation_status_datestamp: when the status last changed
- - approval_in_progress_timestamp: when the approval process started
- - approved_timestamp: when the session was approved, may be different
+ - `annotation_status_datestamp`: when the status last changed
+ - `approval_in_progress_timestamp`: when the approval process started
+ - `approved_timestamp`: when the session was approved, may be different
    from `first_approved_timestamp` if the session went through the
    approval process more than once
- - approver_email
- - approver_name: who approved the session
- - canto_session: the 16 character hexadecimal session ID
- - curation_pub_id: the PubMed ID
- - curator_email
- - curator_name: who curated the session
- - curator_role: "community" or the organisation name (eg. "PomBase"
+ - `approver_email`
+ - `approver_name`: who approved the session
+ - `canto_session`: the 16 character hexadecimal session ID
+ - `curation_pub_id`: the PubMed ID
+ - `curator_email`
+ - `curator_name`: who curated the session
+ - `curator_role`: "community" or the organisation name (eg. "PomBase"
    or "FlyBase"
- - first_approved_timestamp: when the session was first approved
- - needs_approval_timestamp: when the session was submitted to the
+ - `first_approved_timestamp`: when the session was first approved
+ - `needs_approval_timestamp`: when the session was submitted to the
    curators for approval, might be different to
    session_first_submitted_timestamp if the session was re-submitted
- - session_created_timestamp: when the session created, either by the
+ - `session_created_timestamp`: when the session created, either by the
    admins or when the user enters a PMID on the front page
- - session_first_submitted_timestamp
- - session_genes_count: number of genes in the session
- - term_suggestion_count: the number of terms that have
+ - `session_first_submitted_timestamp`
+ - `session_genes_count`: number of genes in the session
+ - `term_suggestion_count`: the number of terms that have
    outstanding term suggestion, should be 0 for approved sessions
- - unknown_conditions_count: the number of conditions in the
+ - `unknown_conditions_count`: the number of conditions in the
    session that haven't been assigned a condition ontology ID, should
    be 0 for approved sessions
