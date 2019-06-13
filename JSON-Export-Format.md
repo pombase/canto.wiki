@@ -1,3 +1,10 @@
+# Exporting from Canto to a JSON file
+
+The JSON export command is documented on the
+[main Canto site](https://curation.pombase.org/docs/canto_admin/data_export).
+
+The output has this structure:
+
 <pre>
   <code>
 {
@@ -27,9 +34,9 @@
         }
       },
 
-      "genotypes" : {
+      "genotypes" : {   <a href="#genotypes_section">see note below</a>
         "&lt;unique_genotype_id>": {   <a href="#unique_genotype_id">see note below</a>
-          "loci": [   <a href="#loci">see note below</a>
+          "loci": [
             [
               {
                 "id" : "FBal0157358"
@@ -145,6 +152,7 @@ the [annotations section](#annotations_section) to refer to genotypes.
 ## `genotypes` section
  - organism_taxonid: the NCBI taxon ID of organism this genotype comes from
  - loci: a list of loci
+ - comment: a genotype specific comment
 
 Each locus is a list of [allele IDs](#unique_allele_id) with optional expression eg.
 
@@ -152,9 +160,6 @@ Each locus is a list of [allele IDs](#unique_allele_id) with optional expression
   [
      {
         "id" : "FBal0157358"
-     },
-     {
-        "id" : "FBal0157359"
      }
   ]
 ```
@@ -168,4 +173,125 @@ or:
         "id" : "SPBC28E12.06c:00e0a3ede15887bf-2"
      }
   ]
+```
+
+A diploid locus will look like:
+```
+  [
+     {
+        "id" : "FBal0157358"
+     },
+     {
+        "id" : "FBal0157359"
+     }
+  ]
+```
+
+And the multi-locus genotype will have multiple loci.  eg.
+```
+  "4e77f8cbed7cd6c6-genotype-26" : {
+     "loci" : [
+        [
+           {
+              "id" : "FBal0157358"
+           },
+           {
+              "id" : "FBal0157359"
+           }
+        ],
+        [
+           {
+              "id" : "FBal0322737"
+           },
+           {
+              "id" : "FBal0322736"
+           }
+        ]
+     ],
+     "organism_taxonid" : 7227
+  },
+```
+
+Haploid and diploid loci can be mixed.  eg.
+```
+  "4e77f8cbed7cd6c6-genotype-20" : {
+     "loci" : [
+        [
+           {
+              "id" : "FBal0125507"
+           }
+        ],
+        [
+           {
+              "id" : "FBal0288220"
+           }
+        ],
+        [
+           {
+              "id" : "FBal0157358"
+           },
+           {
+              "id" : "FBal0157359"
+           }
+        ]
+     ],
+     "organism_taxonid" : 7227
+  },
+```
+
+## `annotations` section
+A list of annotations with these fields:
+
+ - conditions: an optional list of IDs from an experimental condition ontology
+   (eg. [PECO](https://github.com/pombase/fypo/blob/master/peco.obo)
+ - creation_date: when the annotation was made
+ - curator:
+   - community_curated: true if the curator is a non-admin user
+   - name
+   - email
+ - evidence_code: eg. "Inferred from Physical Interaction" or "Microscopy" (optional)
+ - extension: the optional extension for this annotation see
+   [Annotation extensions](#annotation_extensions) below
+
+
+## Annotation extension
+The `extensions` field of an annotation is a list.  Each part of the
+extension is a relation and a range.
+
+GO annotations will generally use these relations: http://wiki.geneontology.org/index.php/Annotation_usage_examples_for_each_annotation_extension_relation
+
+The possible range types (`rangeType`) constrain the `rangeValue`:
+ - "Ontology" - an ontology term ID
+ - "Gene" - a gene uniquename/ID
+ - "Text" - a text field for other cases
+
+Each extension part will also have a `rangeDisplayName` when appropriate.
+
+Examples for GO annotations:
+```
+  {
+     "rangeDisplayName" : "rsd1",
+     "rangeType" : "Gene",
+     "rangeValue" : "PomBase:rsd1",
+     "relation" : "has_direct_input"
+  }
+```
+
+```
+  {
+     "rangeDisplayName" : "cellular response to nitrogen starvation",
+     "rangeType" : "Ontology",
+     "rangeValue" : "GO:0006995",
+     "relation" : "exists_during"
+  }
+```
+
+Example for a phenotype annotation:
+```
+  {
+     "rangeDisplayName" : "high",
+     "rangeType" : "Ontology",
+     "rangeValue" : "FYPO_EXT:0000001",
+     "relation" : "has_expressivity"
+  }
 ```
