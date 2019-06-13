@@ -11,7 +11,7 @@ The output has this structure:
   "curation_sessions" : {
     "&lt;session_key>": {  <a href="#session_key">see note below</a>
 
-      "genes" : {  <a href="#genes_section">see note below</a>
+      "genes" : {  <a href="#genes-section">see note below</a>
         "&lt;organism_name_and_gene_uniquename>" : { <a href="#organism_name_and_gene_uniquename">see note below</a>
           "organism" : "Drosophila melanogaster",
           "uniquename" : "FBgn0040505"
@@ -21,7 +21,7 @@ The output has this structure:
         }
       },
 
-      "alleles" : {   <a href="#allele_section">see note below</a>
+      "alleles" : {   <a href="#allele-section">see note below</a>
         "&lt;unique_allele_id>": {    <a href="#unique_allele_id">see note below</a>
           "allele_type" : "&lt;allele_type>",
           "gene" : "&lt;organism_name_and_gene_uniquename>",  <a href="#organism_name_and_gene_uniquename">see note below</a>
@@ -34,7 +34,7 @@ The output has this structure:
         }
       },
 
-      "genotypes" : {   <a href="#genotypes_section">see note below</a>
+      "genotypes" : {   <a href="#genotypes-section">see note below</a>
         "&lt;unique_genotype_id>": {   <a href="#unique_genotype_id">see note below</a>
           "loci": [
             [
@@ -52,7 +52,7 @@ The output has this structure:
           ...
         }
       },
-      "annotations" : [   <a href="#annotations_section">see note below</a>
+      "annotations" : [   <a href="#annotations-section">see note below</a>
         {
           "conditions" : [],
           "creation_date" : "2019-06-11",
