@@ -138,12 +138,16 @@ Used to uniquely refer to alleles in the [`alleles` section](#alleles) from the
 `genotypes` section.  If the allele has been loaded from an external JSON
 file (see [JSON import file](JSON-Import-Format)) then this ID will
 the imported ID.  Allele that are added in a Canto session get
-assigned a unique ID for use in when exporting.
+assigned a unique ID for use when exporting.
 
 ## `alleles` section
-Each allele will have an `allele_type` and a `primary_identifier`.
-Example allele types are "deletion" and "wild_type".  The
-`primary_identifier` will match the key of this allele (see [`unique_allele_id`](#unique_allele_id).
+Every allele will have an `allele_type` and a `primary_identifier` field.
+ - The `primary_identifier` is equivalent to be the `uniquename` from Chado and will match the key of this allele (see [`unique_allele_id`](#unique_allele_id) )
+ - Example allele types are "deletion", "wild_type" and "aberration"
+ - `gene` is the ID of the gene of this allele unless the allele has type "aberration"
+ - `name` and `description` are optional, depending on the allele type
+ - `notes` is an optional map of notes attached to this allele
+ - `synonyms` is a list of synonyms that have been added in this session
 
 ## `<unique_genotype_id>`
 A unique ID created for a genotype by Canto.  These IDs are used in
