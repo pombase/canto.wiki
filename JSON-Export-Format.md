@@ -321,6 +321,9 @@ Example for a phenotype annotation:
   }
 ```
 
+
+https://curation.pombase.org/pombe/curs/4a7f9665ed7386e8/ro
+
 ## `metadata`
 
  - `accepted_timestamp`: when the session was accepted but the curator
