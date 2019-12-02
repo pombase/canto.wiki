@@ -280,8 +280,7 @@ field will always be present:
  - `type`
 
 ## Annotation extension
-The `extensions` field of an annotation is a list.  Each part of the
-extension is a relation and a range.
+The `extensions` field of an annotation is a list of lists.  Each part of the extension is a relation and a range.
 
 GO annotations will generally use these relations: http://wiki.geneontology.org/index.php/Annotation_usage_examples_for_each_annotation_extension_relation
 
@@ -321,8 +320,106 @@ Example for a phenotype annotation:
   }
 ```
 
+### Extension field structure
 
-https://curation.pombase.org/pombe/curs/4a7f9665ed7386e8/ro
+The list-of-lists structure of extension field encodes the dependent and independent extension parts.  The top level list contains independent extensions and the sub-lists holds the dependent parts.
+
+In the simple case the field is just
+
+```
+"extension": [
+  [
+    {
+     "rangeDisplayName" : "high",
+     "rangeType" : "Ontology",
+     "rangeValue" : "FYPO_EXT:0000001",
+     "relation" : "has_expressivity"
+    }
+  ]
+]
+```
+
+An extension with two dependent parts like:
+```
+has_substrate (PomBase:SPATRNAASP.01) , happens_during (cellular response to nitrogen starvation)
+```
+is represented as:
+```
+"extension": [
+    [
+      {
+        "rangeValue": "PomBase:SPATRNAASP.01",
+        "rangeType": "Gene",
+        "relation": "has_substrate"
+      },
+      {
+        "relation": "happens_during",
+        "rangeValue": "GO:0006995",
+        "rangeType": "Ontology",
+        "rangeDisplayName": "cellular response to nitrogen starvation"
+      }
+    ]
+  ]
+```
+
+The nested list contains the two dependent parts.
+
+To represent two independent extensions on the same annotation the top level list will contain multiple elements.  For example:
+```
+has_substrate PomBase:SPATRNAASP.01 , happens_during cellular response to nitrogen starvation |
+has_substrate PomBase:SPATRNAASP.02 , happens_during cellular response to nitrogen starvation
+```
+is:
+```
+  "extension": [
+    [
+      {
+        "rangeValue": "PomBase:SPATRNAASP.01",
+        "rangeType": "Gene",
+        "relation": "has_substrate"
+      },
+      {
+        "relation": "happens_during",
+        "rangeValue": "GO:0006995",
+        "rangeType": "Ontology",
+        "rangeDisplayName": "cellular response to nitrogen starvation"
+      }
+    ],
+    [
+      {
+        "relation": "has_substrate",
+        "rangeValue": "PomBase:SPATRNAASP.02",
+        "rangeType": "Gene"
+      },
+      {
+        "rangeDisplayName": "cellular response to nitrogen starvation",
+        "rangeType": "Ontology",
+        "rangeValue": "GO:0006995",
+        "relation": "happens_during"
+      }
+    ]
+  ]
+```
+
+(See https://curation.pombase.org/pombe/curs/4a7f9665ed7386e8/ro for an example of this)
+
+
+
+
+
+[
+  [
+    {some_range_and_relation},
+    {another_range_and_relation}
+  ],
+  [
+    {an_independent_range_and_relation},
+    ...
+  ],
+  ...
+]
+
+
 
 ## `metadata`
 
