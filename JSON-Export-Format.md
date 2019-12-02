@@ -357,7 +357,7 @@ In the simple case where the extension field has just one part looks like:
 
 An extension with two dependent parts like:
 ```
-has_substrate (PomBase:SPATRNAASP.01) , happens_during (cellular response to nitrogen starvation)
+has_substrate(PomBase:SPATRNAASP.01), happens_during(cellular response to nitrogen starvation)
 ```
 is represented as:
 ```
@@ -385,7 +385,7 @@ To represent two independent extensions on the same annotation the top level lis
 has_substrate PomBase:SPATRNAASP.01 , happens_during cellular response to nitrogen starvation |
 has_substrate PomBase:SPATRNAASP.02 , happens_during cellular response to nitrogen starvation
 ```
-is:
+is written:
 ```
   "extension": [
     [
