@@ -322,10 +322,26 @@ Example for a phenotype annotation:
 
 ### Extension field structure
 
-The list-of-lists structure of extension field encodes the dependent and independent extension parts.  The top level list contains independent extensions and the sub-lists holds the dependent parts.
+The dependent and independent extension parts are written using a list-of-lists structure.  The top level list contains independent extensions and the sub-lists holds the dependent parts.
 
-In the simple case the field is just
+The overview is:
+```
+"extension": [
+  [
+    {some_range_and_relation},
+    {another_range_and_relation}
+  ],
+  [
+    {an_independent_range_and_relation},
+    ...
+  ],
+  ...
+]
+```
 
+The top level list will be empty if the current annotation has no extension.  The sub-lists (if any) must contain at lease one element.
+
+In the simple case where the extension field has just one part looks like:
 ```
 "extension": [
   [
@@ -402,24 +418,6 @@ is:
 ```
 
 (See https://curation.pombase.org/pombe/curs/4a7f9665ed7386e8/ro for an example of this)
-
-
-
-
-
-[
-  [
-    {some_range_and_relation},
-    {another_range_and_relation}
-  ],
-  [
-    {an_independent_range_and_relation},
-    ...
-  ],
-  ...
-]
-
-
 
 ## `metadata`
 
