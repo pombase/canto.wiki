@@ -1,5 +1,7 @@
 ## Configuring annotation extensions in Canto
 
+The annotation config files are in [pombase-config Git repository](https://github.com/pombase/pombase-config/tree/master/canto/annotation_ex_config).
+
 ### Config file format
 
 Each row of the files configures a separate extension.  The files are tab-delimited with these columns:
