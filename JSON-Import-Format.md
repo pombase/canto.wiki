@@ -1,5 +1,17 @@
 See here for discussion: https://github.com/pombase/canto/issues/1779
 
+### `"genes"`
+The IDs of the genes mentioned in the publication.
+
+### `"alleles"`
+A map of allele IDs to allele details.
+
+#### `"gene"`
+The gene ID from the `"genes"` list.  This field is required except for allele with type "abberation".  The gene ID must appear in the `"genes"` list.
+
+#### `"type"`
+The allele type which must match an allele type in the [allele_type_list configuration](https://curation.pombase.org/docs/canto_admin/configuration_file#allele_type_list)
+
 ```json
 {
   "PMID:2120045": {
