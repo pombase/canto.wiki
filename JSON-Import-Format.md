@@ -12,6 +12,14 @@ The gene ID from the `"genes"` list.  This field is required except for allele w
 #### `"type"`
 The allele type which must match an allele type in the [allele_type_list configuration](https://curation.pombase.org/docs/canto_admin/configuration_file#allele_type_list)
 
+#### `"name"`
+The display name of the allele.
+
+### `"description"`
+An internal description or note to make available to the curator via the "View/edit notes" menu item in the genotype list.
+
+### Example file:
+
 ```json
 {
   "PMID:2120045": {
