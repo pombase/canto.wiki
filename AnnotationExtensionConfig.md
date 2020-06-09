@@ -32,7 +32,8 @@ Which means:
 
 The range column must contain a combination of these, separated by pipes ("|"):
 
-- An ontology term (and its descendants) like "GO:0005575" or several terms - A specifier giving the type of feature that is allowed.  Currently these all just mean that the range will be a gene from the session:
+- An ontology term (and its descendants) like "GO:0005575" or several terms
+- A specifier giving the type of feature that is allowed.  Currently these all just mean that the range will be a gene from the session:
     - "GeneID"
     - "ProteinID"
     - "TranscriptID"
