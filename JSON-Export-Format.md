@@ -53,9 +53,13 @@ The output has this structure:
         }
       },
 
-      "metagenotypes": {  <a href="#metagenotypes-section">optional - see note below</a>
-
-      },
+      "metagenotypes": [  <a href="#metagenotypes-section">optional - see note below</a>
+        "&lt;a_unique_metagenotype_id>": {
+          "type": "pathgen-host",
+          "host_genotype": "&lt;unique_genotype_id>",
+          "pathogen_genotype": "&lt;another_unique_genotype_id>
+        }
+      ],
 
       "annotations" : [   <a href="#annotations-section">see note below</a>
         {
