@@ -254,8 +254,20 @@ Haploid and diploid loci can be mixed.  eg.
 
 ## `metagenotypes` section
 This section contains two types of objects (differentiated with the `type` field):
- - `pathogen-host` to represent the "metagenotype" of a host genotype and a pathogen genotype
+ - `pathogen-host` to represent the "metagenotype" of a host genotype and a pathogen genotype when Canto is used in pathogen-host mode
  - `interaction` for a genetic interaction
+
+### `pathogen-host` type
+All three fields are required:
+ - `type` - `"pathogen-host"`
+ - `host_genotype` - an ID (from the `genotypes` section) of a host genotype
+ - `pathogen_genotype` - a pathogen genotype ID
+
+### `interaction` type
+Used to export genetic interactions
+ - `type` - `"interaction"`
+ - `genotype_a` - a genotype ID from the `genotypes` section
+ - `genotype_b` - a genotype ID
 
 ## `annotations` section
 A list of annotations with these fields:
