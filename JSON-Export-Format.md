@@ -248,6 +248,11 @@ Haploid and diploid loci can be mixed.  eg.
   },
 ```
 
+## `metagenotypes` section
+This section contains two types of objects (differentiated with the `type` field):
+ - `pathogen-host` to represent the "metagenotype" of a host genotype and a pathogen genotype
+ - `interaction` for a genetic interaction
+
 ## `annotations` section
 A list of annotations with these fields:
 
