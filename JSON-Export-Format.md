@@ -313,7 +313,7 @@ GO annotations will generally use these relations: http://wiki.geneontology.org/
 The possible range types (`rangeType`) constrain the `rangeValue`:
  - "Ontology" - an ontology term ID
  - "Gene" - a gene uniquename/ID
- - "Metagenotype" - a metagenotype ID
+ - "Metagenotype" - a metagenotype ID from the `metagenotypes` section
  - "Text" - a text field for other cases
 
 Each extension part will also have a `rangeDisplayName` when appropriate.
