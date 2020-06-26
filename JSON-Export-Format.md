@@ -52,6 +52,11 @@ The output has this structure:
           ...
         }
       },
+
+      "metagenotypes": {  <a href="#metagenotypes-section">optional - see note below</a>
+
+      },
+
       "annotations" : [   <a href="#annotations-section">see note below</a>
         {
           "conditions" : [],
