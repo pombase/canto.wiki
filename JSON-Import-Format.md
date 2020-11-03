@@ -1,7 +1,7 @@
 See here for discussion: https://github.com/pombase/canto/issues/1779
 
 ### `"notes"`
-
+A string to store in the session and display on the front page.
 
 ### `"genes"`
 The IDs of the genes mentioned in the publication.
