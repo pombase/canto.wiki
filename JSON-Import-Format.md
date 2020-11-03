@@ -1,5 +1,7 @@
 See here for discussion: https://github.com/pombase/canto/issues/1779
 
+### `"notes"`
+
 ### `"genes"`
 The IDs of the genes mentioned in the publication.
 
