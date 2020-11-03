@@ -1,7 +1,7 @@
 See here for discussion: https://github.com/pombase/canto/issues/1779
 
 ### `"notes"`
-An array of notes to store.
+
 
 ### `"genes"`
 The IDs of the genes mentioned in the publication.
