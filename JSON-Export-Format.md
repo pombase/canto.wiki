@@ -3,6 +3,8 @@
 The JSON export command is documented on the
 [main Canto site](https://curation.pombase.org/docs/canto_admin/data_export).
 
+A technical specification of the JSON export file (as a JSON Schema) is available at [etc/export.schema.json](https://github.com/pombase/canto/blob/master/etc/export.schema.json) on the Canto repository.
+
 The output has this structure:
 
 <pre>
