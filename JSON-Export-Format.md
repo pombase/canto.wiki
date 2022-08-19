@@ -479,3 +479,9 @@ is written:
  - `unknown_conditions_count`: the number of conditions in the
    session that haven't been assigned a condition ontology ID, should
    be 0 for approved sessions
+ - `has_community_curation`: true if and only if there are any annotations in this session made by a community curator
+ - `annotation_curators`: if the flag `--export-curator-names` is off this won't be exported.  If `--export-curator-names` is set, this is an array of hashes with the keys:
+   - `name`: the name of the curator (admin or community)
+   - `orcid`: the ORCID of the curator, or `null` if not known
+   - `community_curator`: true if this curator is a community curator
+   - `annotation_count`: the number of annotations by this curator in this session
