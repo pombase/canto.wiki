@@ -8,3 +8,5 @@
 - [[Development]]
 
 - [File formats](File-formats)
+
+- [Adding documentation](AddingDocumentation)
