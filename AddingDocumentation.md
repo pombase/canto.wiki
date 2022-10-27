@@ -1,3 +1,5 @@
+## Adding and editing Canto documentation
+
 The Canto documentation is here in Git:
   https://github.com/pombase/canto/tree/master/root/docs
 
