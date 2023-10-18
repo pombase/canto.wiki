@@ -10,3 +10,5 @@
 - [File formats](File-formats)
 
 - [Adding documentation](AddingDocumentation)
+
+- [Nightly ontology update](NightlyOntologyUpdate)
