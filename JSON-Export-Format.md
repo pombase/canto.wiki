@@ -162,7 +162,7 @@ Every allele will have an `allele_type` and a `primary_identifier` field.
 
 ## `<unique_genotype_id>`
 A unique ID created for a genotype by Canto.  These IDs are used in
-the [annotations section](#annotations_section) to refer to genotypes.
+the [annotations section](#annotations-section) to refer to genotypes.
 
 ## `genotypes` section
  - `organism_taxonid`: the NCBI taxon ID of organism this genotype comes from
@@ -305,7 +305,7 @@ A list of annotations with these fields:
    genotype that was annotated
  - `genotype_interactions_no_phenotype`: a list of genotype to
    genotype interactions associated with this phenotype annotation
-   (See [Genotype interactions](genotype-to-genotype-interactions) below)
+   (See [Genotype interactions](#genotype-to-genotype-interactions) below)
  - `genotype_interactions_with_phenotype`: a list of genotype to
    genotype interactions including details about single allele
    phenotype and extension (for example the rescued phenotype)
@@ -345,7 +345,7 @@ the single locus phenotype that is rescued, these aditional fields are
 required:
  - `genotype_a_phenotype_termid`: a term ID (example: "FYPO:0000091")
  - `genotype_a_phenotype_extension`: the external for the term in the
-   same format as the [`extensions`](annotation-extension) field, can be
+   same format as the [`extensions`](#annotation-extension) field, can be
    empty (`[]`)
 
 ## Annotation extension
