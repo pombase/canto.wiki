@@ -274,38 +274,79 @@ Used to export genetic interactions
 ## `annotations` section
 A list of annotations with these fields:
 
- - `conditions`: an optional list of IDs from an experimental condition ontology
-   (eg. [PECO](https://github.com/pombase/fypo/blob/master/peco.obo)
+ - `type`: the annotation type (eg. "phenotype" or "molecular_function")
  - `creation_date`: when the annotation was made
  - `curator`:
    - `community_curated`: true if the curator is a non-admin user
    - `name`
    - `email`
  - `evidence_code`: eg. "Inferred from Physical Interaction" or "Microscopy"
- - `extension`: the extension for this annotation, if any.  See
-   [Annotation extensions](#annotation_extensions) below.
- - `gene`: the [unique gene ID](#organism_name_and_gene_uniquename) of
-   the gene that was annotated
- - `genotype`: the [unique genotype ID](#unique_genotype_id) of the
-   genotype that was annotated
- - `interacting_genes`: for interaction annotations, a list of the IDs
-   of the interacting genes
  - `publication`: the publication/PubMed ID
  - `status`: currently always "new"
  - `submitter_comment`: a note from the curator for this annotation (if any)
  - `term`: the ID for the term that the gene or genotype was annotated with
- - `type`: the annotation type (eg. "phenotype" or "molecular_function")
+ - `extension`: the extension for this annotation, if any.  See
+   [Annotation extensions](#annotation_extensions) below.
+ - `gene`: the [unique gene ID](#organism_name_and_gene_uniquename) of
+   the gene that was annotated
+
+### GO annotations only:
  - `with_gene_id`: for GO IPI/IGI annotations this is the value for GAF column 8
+
+### Physical Interaction annotations only:
+ - `interacting_genes`: for interaction annotations, a list of the IDs
+   of the interacting genes
+
+### Phenotype/genotype annotations only
+ - `conditions`: an optional list of IDs from an experimental condition ontology
+   (eg. [PECO](https://github.com/pombase/fypo/blob/master/peco.obo)
+
+ - `genotype`: the [unique genotype ID](#unique_genotype_id) of the
+   genotype that was annotated
+ - `genotype_interactions_no_phenotype`: a list of genotype to
+   genotype interactions associated with this phenotype annotation
+   (See [Genotype interactions](genotype-to-genotype-interactions) below)
+ - `genotype_interactions_with_phenotype`: a list of genotype to
+   genotype interactions including details about single allele
+   phenotype and extension (for example the rescued phenotype)
 
 Not all of these fields have a value for all annotation types.  These
 field will always be present:
 
  - `creation_date`
  - `curator`
- - `gene` or `genotype` (but not both)
+ - one of `gene` or `genotype`
  - `publication`
  - `term` (for ontology annotations) or `interacting_genes` (for interactions)
  - `type`
+
+## Genotype to genotype interactions
+
+Double mutant phenotypes can have associated (inferred) genetic
+interactions.  These are attached to the phenotype annotation in the
+fields:
+ - `genotype_interactions_no_phenotype`
+ - `genotype_interactions_with_phenotype`
+
+### Common fields:
+
+These fields are required by in all genotype-genotype interactions:
+
+ - `genotype_a`, `genotype_b`: the IDs of a single locus genotype
+ - `interaction_type`: see the [main Canto documenation](https://pombase.github.io/canto_tutorial/genetic_interaction/)
+
+The alleles from `genotype_a` and `genotype_b` are also the two
+alleles in the doudble mutant of the phenotype annotation.
+
+### Single phenotype fields
+
+If the interaction has details about the phenotype and extension of
+the single locus phenotype that is rescued, these aditional fields are
+required:
+ - `genotype_a_phenotype_termid`: a term ID (example: "FYPO:0000091")
+ - `genotype_a_phenotype_extension`: the external for the term in the
+   same format as the [`extensions`](annotation-extension) field, can be
+   empty (`[]`)
 
 ## Annotation extension
 The `extensions` field of an annotation is a list of lists.  Each part of the extension is a relation and a range.
